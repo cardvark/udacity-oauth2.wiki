@@ -74,3 +74,23 @@ Callback function
             }
         </script>
 ```
+
+## project.py
+
+
+```python
+# creates flow object from client secrets json file
+# (which has client id, client secret, other oath2 parameters.)
+from oauth2client.client import flow_from_clientsecrets
+
+# if run into error trying to exchange auth code for access token
+# this will catch.
+from oauth2client.client import FlowExchangeError
+import httplib2
+import json
+
+# converts return value from a function
+# to a response object we can send to client.
+from flask import make_response
+import requests
+```
